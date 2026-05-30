@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surgical Scrub — Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0f2b4a;
+    --teal: #1a7a6e;
+    --teal-light: #e8f5f3;
+    --amber: #d97706;
+    --amber-light: #fef3c7;
+    --red: #be123c;
+    --red-light: #fff1f2;
+    --blue: #1e40af;
+    --blue-light: #eff6ff;
+    --bg: #f5f4f0;
+    --white: #ffffff;
+    --text: #1a1a2e;
+    --muted: #64748b;
+    --border: #e2e0da;
+    --radius: 12px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    color: white;
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(26,122,110,0.35) 0%, transparent 65%),
+                radial-gradient(ellipse at 20% 80%, rgba(30,64,175,0.25) 0%, transparent 55%);
+  }
+  .hero-inner { position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 30px;
+    padding: 0.25rem 1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    font-family: 'DM Mono', monospace;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+  .hero h1 em { font-style: italic; color: #6ee7b7; }
+  .hero-sub { font-size: 0.95rem; opacity: 0.7; margin-bottom: 2rem; }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'DM Serif Display', serif; font-size: 1.8rem; color: #6ee7b7; }
+  .stat-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.6; }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav button {
+    padding: 0.9rem 1.25rem;
+    border: none;
+    background: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.83rem;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  nav button.active { color: var(--navy); border-bottom-color: var(--teal); }
+  nav button:hover:not(.active) { background: var(--bg); color: var(--navy); }
+  nav button .icon { font-size: 1rem; }
+
+  /* ── MAIN ── */
+  main { max-width: 880px; margin: 0 auto; padding: 2rem 1rem 5rem; }
+  section { display: none; animation: fadeUp 0.3s ease; }
+  section.active { display: block; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── SECTION HEADERS ── */
+  .sec-header { margin-bottom: 1.5rem; }
+  .sec-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.7rem;
+    font-weight: 400;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+  }
+  .sec-header p { font-size: 0.88rem; color: var(--muted); }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .card-title {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--navy);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* ── CALLOUTS ── */
+  .callout {
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+  }
+  .callout-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 0.05rem; }
+  .callout-body { flex: 1; }
+  .callout-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.25rem; }
+  .callout-text { font-size: 0.9rem; line-height: 1.6; }
+  .callout.danger { background: var(--red-light); border-left: 3px solid var(--red); }
+  .callout.danger .callout-label { color: var(--red); }
+  .callout.tip { background: var(--teal-light); border-left: 3px solid var(--teal); }
+  .callout.tip .callout-label { color: var(--teal); }
+  .callout.note { background: var(--amber-light); border-left: 3px solid var(--amber); }
+  .callout.note .callout-label { color: var(--amber); }
+  .callout.info { background: var(--blue-light); border-left: 3px solid var(--blue); }
+  .callout.info .callout-label { color: var(--blue); }
+
+  /* ── STEPS ── */
+  .steps { list-style: none; counter-reset: step; }
+  .steps li {
+    counter-increment: step;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.92rem;
+  }
+  .steps li:last-child { border-bottom: none; }
+  .steps li::before {
+    content: counter(step);
+    background: var(--navy);
+    color: white;
+    min-width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    flex-shrink: 0;
+    margin-top: 0.05rem;
+    font-family: 'DM Mono', monospace;
+  }
+  .steps li.danger::before { background: var(--red); }
+  .steps li strong { color: var(--navy); }
+
+  .bullets { list-style: none; }
+  .bullets li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    padding: 0.45rem 0;
+    font-size: 0.92rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .bullets li:last-child { border-bottom: none; }
+  .bullets li::before {
+    content: '—';
+    color: var(--teal);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ── STROKE TABLE ── */
+  .stroke-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  .stroke-table th {
+    background: var(--navy);
+    color: white;
+    padding: 0.7rem 1rem;
+    text-align: left;
+    font-weight: 500;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+  }
+  .stroke-table th:first-child { border-radius: 8px 0 0 0; }
+  .stroke-table th:last-child { border-radius: 0 8px 0 0; }
+  .stroke-table td {
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .stroke-table tr:nth-child(even) td { background: #fafaf8; }
+  .stroke-table .area { font-weight: 600; color: var(--navy); }
+  .stroke-num {
+    display: inline-block;
+    background: var(--teal);
+    color: white;
+    border-radius: 20px;
+    padding: 0.1rem 0.6rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    font-weight: 500;
+  }
+
+  /* ── EQUIPMENT GRID ── */
+  .equip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.75rem; }
+  .equip-item {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.9rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .equip-item:hover { border-color: var(--teal); box-shadow: 0 2px 12px rgba(26,122,110,0.1); }
+  .equip-item .equip-icon { font-size: 1.6rem; margin-bottom: 0.5rem; display: block; }
+  .equip-item .equip-name { font-weight: 500; color: var(--navy); }
+
+  /* ── ACCORDION ── */
+  .accordion { margin-bottom: 0.6rem; }
+  .accordion-btn {
+    width: 100%;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--navy);
+    text-align: left;
+    transition: background 0.15s;
+  }
+  .accordion-btn:hover { background: var(--bg); }
+  .accordion-btn.open { border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom-color: transparent; background: var(--navy); color: white; }
+  .accordion-btn .chevron { transition: transform 0.25s; font-size: 0.8rem; }
+  .accordion-btn.open .chevron { transform: rotate(180deg); }
+  .accordion-panel {
+    display: none;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 var(--radius) var(--radius);
+    padding: 1.25rem 1.5rem;
+    font-size: 0.92rem;
+  }
+  .accordion-panel.open { display: block; }
+
+  /* ── QUIZ ── */
+  .quiz-progress-bar {
+    background: var(--border);
+    border-radius: 10px;
+    height: 6px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+  .quiz-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), #34d399);
+    border-radius: 10px;
+    transition: width 0.4s ease;
+  }
+  .quiz-q {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .quiz-q-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.5rem;
+  }
+  .quiz-q-text {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+  .quiz-opts { display: flex; flex-direction: column; gap: 0.5rem; }
+  .quiz-opt {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s;
+    color: var(--text);
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--teal); background: var(--teal-light); }
+  .quiz-opt.correct { background: #d1fae5; border-color: #10b981; color: #065f46; font-weight: 600; }
+  .quiz-opt.wrong { background: var(--red-light); border-color: var(--red); color: var(--red); }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-feedback {
+    font-size: 0.85rem;
+    margin-top: 0.75rem;
+    padding: 0.6rem 0.9rem;
+    border-radius: 6px;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct-fb { background: #d1fae5; color: #065f46; }
+  .quiz-feedback.wrong-fb { background: var(--red-light); color: var(--red); }
+
+  .quiz-score-card {
+    background: var(--navy);
+    color: white;
+    border-radius: var(--radius);
+    padding: 2rem;
+    text-align: center;
+    margin-top: 1rem;
+    display: none;
+  }
+  .quiz-score-card.show { display: block; animation: fadeUp 0.5s ease; }
+  .score-big {
+    font-family: 'DM Serif Display', serif;
+    font-size: 4rem;
+    color: #6ee7b7;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .score-label { font-size: 1rem; opacity: 0.75; margin-bottom: 1.5rem; }
+  .score-badge {
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+  .score-badge.excellent { background: #10b981; color: white; }
+  .score-badge.good { background: var(--amber); color: white; }
+  .score-badge.needs-work { background: var(--red); color: white; }
+  .btn-retry {
+    background: white;
+    color: var(--navy);
+    border: none;
+    border-radius: 8px;
+    padding: 0.75rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .btn-retry:hover { opacity: 0.85; }
+
+  .subhead {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--navy);
+    margin: 1.5rem 0 0.75rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--teal);
+  }
+
+  /* ── OVERVIEW GRID ── */
+  .overview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+  .ov-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    border-top: 3px solid var(--teal);
+  }
+  .ov-card h3 { font-size: 0.85rem; font-weight: 600; color: var(--teal); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 0.5rem; }
+  .ov-card p { font-size: 0.88rem; color: var(--muted); }
+
+  .tag {
+    display: inline-block;
+    background: var(--teal-light);
+    color: var(--teal);
+    border-radius: 20px;
+    padding: 0.15rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-left: 0.5rem;
+  }
+  .tag.red { background: var(--red-light); color: var(--red); }
+  .tag.amber { background: var(--amber-light); color: var(--amber); }
+
+  @media (max-width: 600px) {
+    .hero { padding: 2rem 1rem 1.5rem; }
+    main { padding: 1.5rem 0.75rem 4rem; }
+    .equip-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">ATA College Surgical Technology Program · Pablo Pereira CST Instructor</div>
+    <h1>Surgical <em>Scrub</em><br>Study Guide</h1>
+    <p class="hero-sub">Sterile Technique &amp; Counted Brush Stroke Method</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">5</div><div class="stat-label">Sections</div></div>
+      <div class="stat"><div class="stat-num">20</div><div class="stat-label">Quiz Questions</div></div>
+      <div class="stat"><div class="stat-num">HAI</div><div class="stat-label">Prevention Focus</div></div>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <button class="active" onclick="showSection('overview', this)"><span class="icon">📋</span> Overview</button>
+  <button onclick="showSection('equipment', this)"><span class="icon">🧰</span> Equipment</button>
+  <button onclick="showSection('sterile', this)"><span class="icon">🧪</span> Sterile Field</button>
+  <button onclick="showSection('handwash', this)"><span class="icon">🤲</span> Hand Washing</button>
+  <button onclick="showSection('scrub', this)"><span class="icon">🪥</span> Counted Scrub</button>
+  <button onclick="showSection('quiz', this)"><span class="icon">✏️</span> Quiz</button>
+</nav>
+
+<main>
+
+<!-- ── OVERVIEW ── -->
+<section id="overview" class="active">
+  <div class="sec-header">
+    <h2>Course Overview</h2>
+    <p>A summary of the key areas covered in this study guide.</p>
+  </div>
+
+  <div class="overview-grid">
+    <div class="ov-card">
+      <h3>Equipment</h3>
+      <p>The 6 essential items required before performing any surgical scrub or sterile procedure.</p>
+    </div>
+    <div class="ov-card">
+      <h3>Sterile Field</h3>
+      <p>How to establish and maintain a sterile field — timing, furniture placement, and opening supplies correctly.</p>
+    </div>
+    <div class="ov-card">
+      <h3>Hand Washing</h3>
+      <p>Event-related handwashing technique performed before every surgical scrub. Duration: 15 seconds to 1 minute.</p>
+    </div>
+    <div class="ov-card">
+      <h3>Counted Scrub</h3>
+      <p>The counted brush stroke method — the required technique for reducing microbes to an absolute minimum.</p>
+    </div>
+  </div>
+
+  <div class="callout danger">
+    <div class="callout-icon">🚨</div>
+    <div class="callout-body">
+      <div class="callout-label">Most Important Rule</div>
+      <div class="callout-text">Hand hygiene is the <strong>most essential action</strong> you can perform to prevent infections. It is impossible to sterilize human skin — the goal is to reduce microbes to an absolute minimum.</div>
+    </div>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-icon">💡</div>
+    <div class="callout-body">
+      <div class="callout-label">Who Must Use Sterile Technique?</div>
+      <div class="callout-text"><strong>Anyone performing a procedure</strong> must use sterile technique. No exceptions.</div>
+    </div>
+  </div>
+
+  <div class="subhead">Quick Definitions</div>
+  <div class="card">
+    <ul class="bullets">
+      <li><strong>HAI</strong> — Hospital-Acquired Infection. A preventable infection a patient acquires during their hospital stay.</li>
+      <li><strong>SSI</strong> — Surgical Site Infection. A surgical site infection (SSI) is an infection that develops in the area where a surgical procedure was performed.</li>
+      <li><strong>Sterile Field</strong> — A microbe-free area created for surgical procedures. Must be established as close to procedure time as possible.</li>
+      <li><strong>Transient Flora</strong> — Surface microbes on the skin that are removed with handwashing.</li>
+      <li><strong>Resident Flora</strong> — Deeper microbes that cannot be fully removed; the counted scrub reduces these significantly.</li>
+      <li><strong>Subungual</strong> — Beneath the nails. Cleaned first in the counted scrub using the nail pick.</li>
+      <li><strong>Julian Date</strong> — A date stamped on instrument trays indicating when they were sterilized.</li>
+      <li><strong>Sterilization Indicator</strong> — A color-changing strip confirming items were exposed to a sterilant.</li>
+      <li><strong>Peel Pack</strong> — A type of sterile packaging with a one-inch contamination border around its edges.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ── EQUIPMENT ── -->
+<section id="equipment">
+  <div class="sec-header">
+    <h2>Required Equipment</h2>
+    <p>All 6 items must be present before beginning a surgical scrub or sterile setup.</p>
+  </div>
+
+  <div class="card">
+    <ul class="bullets">
+      <li><strong>Sink or Automatic Sink</strong> — Used to perform hand washing and the surgical scrub. Must provide a steady flow of water and be accessible without touching nonsterile surfaces after scrubbing.</li>
+      <li><strong>Sterile Scrub Brush with Nail Pick</strong> — A single-use sterile brush used to perform the counted brush stroke method on hands and forearms. The attached nail pick is used to clean the subungual (under-nail) area before beginning the stroke count.</li>
+      <li><strong>Antiseptic Soap</strong> — A surgical-grade antimicrobial soap used during both hand washing and the surgical scrub to reduce transient and resident flora on the skin.</li>
+      <li><strong>Sterile Gown</strong> — A sterile barrier garment donned immediately after the surgical scrub and drying. Protects the sterile field and the patient from microbes shed from the surgical team's clothing and skin.</li>
+      <li><strong>Sterile Gloves</strong> — Worn over the sterile gown cuffs to maintain a sterile barrier during the procedure. Must be donned using proper technique to avoid contamination.</li>
+      <li><strong>Drying Towel</strong> — A sterile towel used to dry hands and forearms after the surgical scrub before gowning. Moisture left on the skin can compromise the sterile gown and gloves.</li>
+    </ul>
+  </div>
+
+  <div class="callout note">
+    <div class="callout-icon">📌</div>
+    <div class="callout-body">
+      <div class="callout-label">Flat Surface Required</div>
+      <div class="callout-text">A flat surface is needed to open your gown and gloves. The gown wrapper itself becomes a small sterile field — this is your first stop after completing your scrub, dry, gown, and glove sequence.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── STERILE FIELD ── -->
+<section id="sterile">
+  <div class="sec-header">
+    <h2>Establishing a Sterile Field</h2>
+    <p>Timing, furniture setup, and correct opening procedures.</p>
+  </div>
+
+  <div class="callout danger">
+    <div class="callout-icon">🚨</div>
+    <div class="callout-body">
+      <div class="callout-label">Never Leave Unattended</div>
+      <div class="callout-text">Sterile fields must be established as close as possible to procedure time and <strong>must never be left unattended</strong>. Extended exposure to air increases HAI risk from airborne microbes. An unattended field risks accidental contamination.</div>
+    </div>
+  </div>
+
+  <div class="subhead">Furniture Placement</div>
+  <div class="card">
+    <ul class="steps">
+      <li>Arrange <strong>all furniture before opening any supplies</strong> to minimize movement and spread of microbes</li>
+      <li>Keep all furniture <strong>12 to 18 inches</strong> from walls or objects that could contaminate the field</li>
+      <li>Place the <strong>back table, ring stand, and mayo stand</strong> in their locations first</li>
+    </ul>
+  </div>
+
+  <div class="subhead">Opening the Back Table <span class="tag">First Item Always</span></div>
+  <div class="card">
+    <ul class="steps">
+      <li>Check all packaging integrity — no holes or tears in any outer wrapper</li>
+      <li>Open the back table pack <strong>first</strong> — this is always the first item opened</li>
+      <li>Remember: <strong>anything below table height is considered unsterile</strong></li>
+      <li>Once open, bend down and move the table closer to the wall by grasping the lower leg</li>
+    </ul>
+  </div>
+
+  <div class="subhead">Opening the Ring Stand</div>
+  <div class="card">
+    <ul class="steps">
+      <li>Open the first flap <strong>away from you</strong></li>
+      <li>Open each <strong>side flap</strong></li>
+      <li>Open the flap <strong>closest to you last</strong></li>
+      <li>Bend down and "marry" (move) the ring stand closer to the back table — sterile flap against the back table drape</li>
+    </ul>
+  </div>
+
+  <div class="subhead">Opening Sterile Supplies</div>
+
+  <div class="accordion">
+    <button class="accordion-btn" onclick="toggleAccordion(this)">
+      Peel Packs <span class="chevron">▼</span>
+    </button>
+    <div class="accordion-panel">
+      <ul class="bullets">
+        <li>Check packaging integrity before opening</li>
+        <li>Confirm sterilization indicator is present and <strong>has changed color</strong></li>
+        <li>Respect the <strong>one-inch border</strong> — do not slide items near the edges of the wrapper</li>
+        <li>Do <strong>not extend your arm over</strong> the sterile field when flipping items in</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="accordion-btn" onclick="toggleAccordion(this)">
+      Wrapped Items <span class="chevron">▼</span>
+    </button>
+    <div class="accordion-panel">
+      <ul class="steps">
+        <li>Open flap <strong>away from you</strong> first</li>
+        <li>Open <strong>side flaps</strong></li>
+        <li>Open the flap <strong>closest to you</strong> last</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="accordion-btn" onclick="toggleAccordion(this)">
+      Instrument Trays <span class="chevron">▼</span>
+    </button>
+    <div class="accordion-panel">
+      <ul class="steps">
+        <li>Confirm a plastic lock with <strong>indicator color change</strong> is present</li>
+        <li>Check the label for <strong>Julian date, autoclave number, and load number</strong></li>
+        <li>Verify it is the <strong>correct set</strong> for the procedure</li>
+        <li class="danger">Inspect outside container for <strong>moisture/condensation</strong> — do NOT use if wet</li>
+        <li>Grasp the latches and flip open, breaking the plastic locks</li>
+        <li>Lift the lid <strong>straight up</strong>, then step back before flipping it over</li>
+        <li>Check inside lid for moisture; remove the paper filter and hold toward a light to check for pin-size holes</li>
+        <li>Look for the inside indicator <strong>without leaning over the pan</strong></li>
+        <li>Once gowned and gloved, lift the inside basket and hold in front of you</li>
+        <li>Wait for circulating nurse to check the <strong>bottom filter and tray bottom for moisture</strong></li>
+        <li class="danger">If no indicator is found — <strong>do NOT use the tray</strong></li>
+      </ul>
+      <div class="callout danger" style="margin-top:1rem; margin-bottom:0">
+        <div class="callout-icon">🚨</div>
+        <div class="callout-body">
+          <div class="callout-label">Critical</div>
+          <div class="callout-text">If you cannot find a sterilization indicator — do NOT use the tray under any circumstances.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HAND WASHING ── -->
+<section id="handwash">
+  <div class="sec-header">
+    <h2>Hand Washing</h2>
+    <p>Performed before every surgical scrub. Duration: 15 seconds to 1 minute or more if hands are visibly soiled.</p>
+  </div>
+
+  <div class="callout info">
+    <div class="callout-icon">ℹ️</div>
+    <div class="callout-body">
+      <div class="callout-label">Event-Related Practice</div>
+      <div class="callout-text">Hand washing is now an <strong>event-related practice</strong> — performed before and after specific tasks. Always perform a hand wash <strong>before</strong> the surgical scrub.</div>
+    </div>
+  </div>
+
+  <div class="subhead">Hand Washing Steps</div>
+  <div class="card">
+    <ul class="steps">
+      <li>Remove <strong>all jewelry</strong></li>
+      <li>Wet hands and forearms <strong>up to 2 inches above the elbow</strong></li>
+      <li>Apply antiseptic soap and <strong>rub hands together</strong></li>
+      <li><strong>Interlace fingers</strong> of each hand and rub repeatedly — ensures all space between fingers is cleaned</li>
+      <li>Apply soap to left forearm with right hand; rub vigorously up to 2 inches above elbow — <strong>clean all sides</strong></li>
+      <li>Repeat: apply soap to <strong>right forearm with left hand</strong></li>
+      <li>Rinse with arms at the sink — allows water to remove soap and transient flora</li>
+    </ul>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-icon">💡</div>
+    <div class="callout-body">
+      <div class="callout-label">Rinsing Tip</div>
+      <div class="callout-text">Rinse arms at the sink to let water flow from <strong>cleanest (hands) to least clean (elbows)</strong>. This assists with removing all soap and transient flora remaining on surfaces.</div>
+    </div>
+  </div>
+
+  <div class="subhead">Pre-Scrub Rules</div>
+  <div class="card">
+    <ul class="bullets">
+      <li><strong>Tuck scrub top into scrub pants</strong> before beginning — bacteria harbor easily in moist environments</li>
+      <li>Avoid splashing water on scrubs during washing</li>
+      <li>Always complete hand washing <strong>before</strong> beginning the surgical scrub</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ── COUNTED SCRUB ── -->
+<section id="scrub">
+  <div class="sec-header">
+    <h2>Counted Brush Stroke Method</h2>
+    <p>The required surgical scrub method. Reduces microbes to the absolute minimum before gowning and gloving.</p>
+  </div>
+
+  <div class="callout note">
+    <div class="callout-icon">📌</div>
+    <div class="callout-body">
+      <div class="callout-label">Key Principle</div>
+      <div class="callout-text">It is <strong>impossible to sterilize human skin</strong>. The purpose of the surgical scrub is to reduce microbes to the absolute minimum. This is always completed right before gowning and gloving or any invasive procedure.</div>
+    </div>
+  </div>
+
+  <div class="subhead">Pre-Scrub Checklist</div>
+  <div class="card">
+    <ul class="steps">
+      <li>Remove <strong>all jewelry</strong></li>
+      <li>Tuck scrub top into scrub pants; avoid splashing water on scrubs</li>
+      <li>Complete hand washing as described in the Hand Washing section</li>
+      <li>Unwrap sterile scrub brush and remove the nail cleaner</li>
+      <li>Clean the <strong>subungual area</strong> (under nails) on each finger under running water</li>
+      <li>Discard nail cleaner in trash before beginning stroke count</li>
+    </ul>
+  </div>
+
+  <div class="subhead">Stroke Count Reference</div>
+  <div style="overflow-x:auto; margin-bottom:1rem;">
+    <table class="stroke-table">
+      <thead>
+        <tr>
+          <th>Area</th>
+          <th>Motion</th>
+          <th>Strokes</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="area">Nails &amp; Cuticles</td>
+          <td>Back-and-forth</td>
+          <td><span class="stroke-num">30</span></td>
+          <td>Both hands before proceeding</td>
+        </tr>
+        <tr>
+          <td class="area">Each Finger (4 planes)</td>
+          <td>10 per plane</td>
+          <td><span class="stroke-num">40 per finger</span></td>
+          <td>Include webbing between fingers</td>
+        </tr>
+        <tr>
+          <td class="area">Palm</td>
+          <td>Scrubbing</td>
+          <td><span class="stroke-num">10</span></td>
+          <td>Each hand</td>
+        </tr>
+        <tr>
+          <td class="area">Dorsal (back of hand)</td>
+          <td>Back-and-forth</td>
+          <td><span class="stroke-num">10</span></td>
+          <td>Each hand</td>
+        </tr>
+        <tr>
+          <td class="area">Forearm — 3 sections (4 planes each)</td>
+          <td>10 per plane</td>
+          <td><span class="stroke-num">10 × 4 × 3 = 120</span></td>
+          <td>Wrist to 2&quot; above elbow; each section scrubbed separately</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="subhead">Rules During the Scrub</div>
+  <div class="card">
+    <ul class="bullets">
+      <li>Keep <strong>hands higher than elbows</strong> at all times</li>
+      <li>Keep <strong>arms away from your body</strong></li>
+      <li>Do <strong>not touch any surface already scrubbed</strong></li>
+      <li>Do <strong>not rinse until both hands and arms are fully scrubbed</strong></li>
+      <li>If you accidentally bump the sink or touch already-cleaned skin — <strong>restart from the beginning</strong></li>
+    </ul>
+  </div>
+
+  <div class="callout danger">
+    <div class="callout-icon">🚨</div>
+    <div class="callout-body">
+      <div class="callout-label">Contamination = Restart</div>
+      <div class="callout-text">If you bump the sink or touch skin where you have already scrubbed, you <strong>must re-scrub from the beginning</strong>. No exceptions.</div>
+    </div>
+  </div>
+
+  <div class="subhead">Rinsing After the Scrub</div>
+  <div class="card">
+    <ul class="steps">
+      <li>Pass hands and arms through running water in <strong>one direction only</strong></li>
+      <li>After passing through, raise arm to same height — <strong>hands above elbows</strong></li>
+      <li>Allow water to drip <strong>down and off the elbow</strong> — cleanest to least clean</li>
+      <li>You may pass through again to remove all soap residue</li>
+      <li>Repeat for the other hand and arm</li>
+    </ul>
+  </div>
+
+  <div class="callout danger">
+    <div class="callout-icon">🚨</div>
+    <div class="callout-body">
+      <div class="callout-label">After the Scrub</div>
+      <div class="callout-text">Once the scrub is complete, <strong>do not touch any nonsterile surface</strong>. If you do, you must re-scrub. Proceed to gown and gloves with arms raised above elbows and held away from your scrubs.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── QUIZ ── -->
+<section id="quiz">
+  <div class="sec-header">
+    <h2>Knowledge Quiz</h2>
+    <p>20 questions covering all sections. Select the best answer for each question.</p>
+  </div>
+
+  <div class="quiz-progress-bar">
+    <div class="quiz-progress-fill" id="quiz-progress" style="width:0%"></div>
+  </div>
+
+  <div id="quiz-questions"></div>
+  <div class="quiz-score-card" id="quiz-score-card">
+    <div class="score-big" id="score-big">0/20</div>
+    <div class="score-label">Questions Correct</div>
+    <div id="score-badge" class="score-badge"></div>
+    <br>
+    <button class="btn-retry" onclick="resetQuiz()">🔄 Retake Quiz</button>
+  </div>
+</section>
+
+</main>
+
+<script>
+function showSection(id, btn) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleAccordion(btn) {
+  const panel = btn.nextElementSibling;
+  const isOpen = btn.classList.contains('open');
+  document.querySelectorAll('.accordion-btn.open').forEach(b => {
+    b.classList.remove('open');
+    b.nextElementSibling.classList.remove('open');
+  });
+  if (!isOpen) {
+    btn.classList.add('open');
+    panel.classList.add('open');
+  }
+}
+
+// ── QUIZ ──
+const allQuestions = [
+  {
+    q: "What is ALWAYS the first item opened when setting up a sterile field?",
+    a: "The back table pack",
+    opts: ["The mayo stand drape", "The back table pack", "The instrument tray", "Sterile gloves"]
+  },
+  {
+    q: "How far should furniture be kept from walls or other objects to protect the sterile field?",
+    a: "12 to 18 inches",
+    opts: ["6 to 10 inches", "12 to 18 inches", "24 to 30 inches", "At least 3 feet"]
+  },
+  {
+    q: "What does a sterilization indicator confirm?",
+    a: "That items were exposed to a sterilant",
+    opts: ["That items are completely sterile", "That items were exposed to a sterilant", "That the tray was properly cleaned", "That the Julian date is valid"]
+  },
+  {
+    q: "How many strokes are applied to nails and cuticles?",
+    a: "30 strokes, back-and-forth, both hands",
+    opts: ["10 strokes per hand", "20 strokes total", "30 strokes, back-and-forth, both hands", "40 strokes per hand"]
+  },
+  {
+    q: "How many planes does each finger have, and how many strokes per plane?",
+    a: "4 planes, 10 strokes each",
+    opts: ["2 planes, 15 strokes each", "3 planes, 10 strokes each", "4 planes, 10 strokes each", "4 planes, 30 strokes each"]
+  },
+  {
+    q: "Into how many sections is the forearm divided during the counted scrub?",
+    a: "3 sections, from wrist to 2 inches above the elbow",
+    opts: ["2 sections, wrist to elbow", "3 sections, from wrist to 2 inches above the elbow", "4 sections, from fingertips to elbow", "5 sections, upper and lower arm"]
+  },
+  {
+    q: "What should you do if you accidentally bump the sink mid-scrub?",
+    a: "Restart the scrub from the beginning",
+    opts: ["Continue from where you are", "Re-scrub only the contaminated area", "Restart the scrub from the beginning", "Apply additional antiseptic soap and continue"]
+  },
+  {
+    q: "What direction should water flow when rinsing after the counted scrub?",
+    a: "One-way direction, hands above elbows",
+    opts: ["Back and forth across both arms", "One-way direction, hands above elbows", "From elbows down to fingertips", "Downward only from elbows"]
+  },
+  {
+    q: "What should you inspect for when checking an instrument tray BEFORE opening it?",
+    a: "Moisture or condensation on the outside",
+    opts: ["The weight of the tray", "Moisture or condensation on the outside", "The color of the tray lid", "The number of instruments inside"]
+  },
+  {
+    q: "What is the one-inch border rule for peel packs?",
+    a: "The one-inch edge of the wrapper is considered contaminated — do not slide items near it",
+    opts: ["Open the pack from exactly one inch from the edge", "Leave one inch of space around each item", "The one-inch edge of the wrapper is considered contaminated — do not slide items near it", "Items must be placed one inch from the back table edge"]
+  },
+  {
+    q: "How long should a standard hand wash last?",
+    a: "15 seconds to 1 minute or more if visibly soiled",
+    opts: ["Exactly 30 seconds", "5 seconds is sufficient for clean hands", "15 seconds to 1 minute or more if visibly soiled", "3 to 5 minutes minimum"]
+  },
+  {
+    q: "What do you do if you cannot find a sterilization indicator in an instrument tray?",
+    a: "Do NOT use the tray",
+    opts: ["Use the tray and document the missing indicator", "Proceed cautiously after checking with the surgeon", "Do NOT use the tray", "Search more thoroughly — the indicator may be hidden under instruments"]
+  },
+  {
+    q: "Why must the scrub top be tucked into scrub pants before the surgical scrub?",
+    a: "Bacteria harbor easily in moist environments, so splashing must be minimized",
+    opts: ["It is a dress code requirement only", "Bacteria harbor easily in moist environments, so splashing must be minimized", "To prevent the top from catching on instruments", "OSHA regulations require it"]
+  },
+  {
+    q: "After opening an instrument tray and putting on your gown and gloves, what is done with the inside basket?",
+    a: "Hold it in front of you while the circulating nurse checks the bottom filter and tray for moisture",
+    opts: ["Place it directly on the back table", "Hand it to the scrub nurse", "Hold it in front of you while the circulating nurse checks the bottom filter and tray for moisture", "Set it aside until the surgeon requests instruments"]
+  },
+  {
+    q: "What is the primary purpose of the surgical hand scrub?",
+    a: "To reduce microbes to the absolute minimum before gowning and gloving",
+    opts: ["To completely sterilize the hands", "To remove visible dirt and debris only", "To reduce microbes to the absolute minimum before gowning and gloving", "To replace the need for sterile gloves"]
+  },
+  {
+    q: "When opening wrapped supplies, what is the correct order for opening the flaps?",
+    a: "Away from you first, then sides, then closest to you last",
+    opts: ["Closest to you first, then sides, then away", "Sides first, then away from you, then closest", "Away from you first, then sides, then closest to you last", "Any order is acceptable as long as the field remains sterile"]
+  },
+  {
+    q: "What is an HAI and how is it related to sterile technique?",
+    a: "A hospital-acquired infection; improper sterile technique is a leading cause",
+    opts: ["A hand antiseptic ingredient; used in all scrub soaps", "A hospital-acquired infection; improper sterile technique is a leading cause", "A healthcare accreditation indicator; required for OR certification", "A highly active instrument; used in advanced laparoscopic procedures"]
+  },
+  {
+    q: "How many strokes are applied to the palm during the counted scrub?",
+    a: "10 strokes",
+    opts: ["10 strokes", "20 strokes", "30 strokes", "40 strokes"]
+  },
+  {
+    q: "Why should furniture be arranged BEFORE opening any sterile supplies?",
+    a: "Moving furniture afterward spreads microbes and increases contamination risk",
+    opts: ["It is a hospital policy requirement only", "Moving furniture afterward spreads microbes and increases contamination risk", "Supplies must be placed on furniture before they can be opened", "To ensure the mayo stand is in reach before scrubbing in"]
+  },
+  {
+    q: "After the surgical scrub is complete and before gowning, how should you hold your arms?",
+    a: "Raised above elbows, arms away from your scrubs, touching nothing nonsterile",
+    opts: ["Crossed in front of your chest", "At your sides, hands open", "Raised above elbows, arms away from your scrubs, touching nothing nonsterile", "Behind your back to avoid contaminating the front of your scrubs"]
+  }
+];
+
+let quizAnswers = {};
+let answered = 0;
+
+function buildQuiz() {
+  const container = document.getElementById('quiz-questions');
+  container.innerHTML = '';
+  allQuestions.forEach((q, i) => {
+    const shuffled = [...q.opts].sort(() => Math.random() - 0.5);
+    const div = document.createElement('div');
+    div.className = 'quiz-q';
+    div.id = `qq-${i}`;
+    div.innerHTML = `
+      <div class="quiz-q-num">Question ${i + 1} of ${allQuestions.length}</div>
+      <div class="quiz-q-text">${q.q}</div>
+      <div class="quiz-opts" id="opts-${i}">
+        ${shuffled.map(opt => `<button class="quiz-opt" onclick="checkAnswer(${i}, this, '${escStr(q.a)}', '${escStr(opt)}')">${opt}</button>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="fb-${i}"></div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function escStr(s) {
+  return s.replace(/'/g, "&#39;").replace(/"/g, '&quot;');
+}
+
+function checkAnswer(qi, btn, correct, chosen) {
+  if (quizAnswers[qi] !== undefined) return;
+  const isCorrect = chosen === correct;
+  quizAnswers[qi] = isCorrect;
+  answered++;
+
+  const optContainer = document.getElementById(`opts-${qi}`);
+  optContainer.querySelectorAll('.quiz-opt').forEach(b => {
+    b.disabled = true;
+    if (b.textContent === correct) b.classList.add('correct');
+    else if (b === btn && !isCorrect) b.classList.add('wrong');
+  });
+
+  const fb = document.getElementById(`fb-${qi}`);
+  fb.classList.add('show');
+  if (isCorrect) {
+    fb.classList.add('correct-fb');
+    fb.textContent = '✓ Correct!';
+  } else {
+    fb.classList.add('wrong-fb');
+    fb.innerHTML = `✗ The correct answer is: <strong>${correct}</strong>`;
+  }
+
+  const pct = (answered / allQuestions.length) * 100;
+  document.getElementById('quiz-progress').style.width = pct + '%';
+
+  if (answered === allQuestions.length) {
+    setTimeout(showScore, 600);
+  }
+}
+
+function showScore() {
+  const correct = Object.values(quizAnswers).filter(Boolean).length;
+  const total = allQuestions.length;
+  const pct = Math.round((correct / total) * 100);
+  const card = document.getElementById('quiz-score-card');
+  document.getElementById('score-big').textContent = `${correct}/${total}`;
+  const badge = document.getElementById('score-badge');
+  if (pct >= 90) {
+    badge.textContent = '🏆 Excellent — ' + pct + '%';
+    badge.className = 'score-badge excellent';
+  } else if (pct >= 70) {
+    badge.textContent = '👍 Good — ' + pct + '%';
+    badge.className = 'score-badge good';
+  } else {
+    badge.textContent = '📖 Keep Studying — ' + pct + '%';
+    badge.className = 'score-badge needs-work';
+  }
+  card.classList.add('show');
+  card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function resetQuiz() {
+  quizAnswers = {};
+  answered = 0;
+  document.getElementById('quiz-progress').style.width = '0%';
+  document.getElementById('quiz-score-card').classList.remove('show');
+  buildQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+buildQuiz();
+</script>
+</body>
+</html>
